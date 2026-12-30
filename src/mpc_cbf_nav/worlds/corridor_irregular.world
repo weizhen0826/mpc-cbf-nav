@@ -1,0 +1,240 @@
+<?xml version="1.0" ?>
+<!-- 由 scripts/make_corridor_world.py 產生，請勿手動修改。不規則障礙物，碰撞體為真實形狀。
+     牆面有碰撞，但 MPC 不考慮牆；面向鏡頭的牆只做 0.4 m 高，以免擋住視線。 -->
+<sdf version="1.6">
+  <world name="corridor_irregular">
+    <include><uri>model://ground_plane</uri></include>
+    <light name="main" type="directional">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.62 0.61 0.58 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>1000</range><constant>0.9</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <direction>-0.25 0.35 -0.9</direction>
+    </light>
+    <scene>
+      <ambient>0.45 0.45 0.47 1</ambient>
+      <background>0.75 0.78 0.82 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <gui>
+      <camera name="user_camera"><pose>4.9 -8 7.5 0 0.74 1.5708</pose></camera>
+    </gui>
+
+    <!-- 走廊：地板、牆、門、公佈欄、滅火器、出口標示 -->
+    <model name="corridor">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="v29"><pose>5 0.4 0.001 0 0 0</pose><geometry><box><size>13 3.8 0.002</size></box></geometry><material><ambient>0.80 0.79 0.75 1</ambient><diffuse>0.80 0.79 0.75 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v30"><pose>-0.85 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v31"><pose>-0.2 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v32"><pose>0.45 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v33"><pose>1.1 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v34"><pose>1.75 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v35"><pose>2.4 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v36"><pose>3.05 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v37"><pose>3.7 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v38"><pose>4.35 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v39"><pose>5 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v40"><pose>5.65 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v41"><pose>6.3 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v42"><pose>6.95 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v43"><pose>7.6 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v44"><pose>8.25 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v45"><pose>8.9 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v46"><pose>9.55 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v47"><pose>10.2 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v48"><pose>10.85 0.4 .0015 0 0 0</pose><geometry><box><size>0.012 3.8 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v49"><pose>5 -0.8667 .0015 0 0 0</pose><geometry><box><size>13 0.012 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v50"><pose>5 -0.2334 .0015 0 0 0</pose><geometry><box><size>13 0.012 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v51"><pose>5 0.3999 .0015 0 0 0</pose><geometry><box><size>13 0.012 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v52"><pose>5 1.0332 .0015 0 0 0</pose><geometry><box><size>13 0.012 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v53"><pose>5 1.6665 .0015 0 0 0</pose><geometry><box><size>13 0.012 0.002</size></box></geometry><material><ambient>0.55 0.54 0.51 1</ambient><diffuse>0.55 0.54 0.51 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="far"><pose>5 2.35 1.25 0 0 0</pose><geometry><box><size>13 0.1 2.5</size></box></geometry></collision>
+        <visual name="v54"><pose>5 2.35 1.25 0 0 0</pose><geometry><box><size>13 0.1 2.5</size></box></geometry><material><ambient>0.88 0.86 0.80 1</ambient><diffuse>0.88 0.86 0.80 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="near"><pose>5 -1.55 0.2 0 0 0</pose><geometry><box><size>13 0.1 0.4</size></box></geometry></collision>
+        <visual name="v55"><pose>5 -1.55 0.2 0 0 0</pose><geometry><box><size>13 0.1 0.4</size></box></geometry><material><ambient>0.88 0.86 0.80 1</ambient><diffuse>0.88 0.86 0.80 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <collision name="end"><pose>11.55 0.4 1.25 0 0 0</pose><geometry><box><size>0.1 4 2.5</size></box></geometry></collision>
+        <visual name="v56"><pose>11.55 0.4 1.25 0 0 0</pose><geometry><box><size>0.1 4 2.5</size></box></geometry><material><ambient>0.88 0.86 0.80 1</ambient><diffuse>0.88 0.86 0.80 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v57"><pose>5 2.29 .05 0 0 0</pose><geometry><box><size>13 0.02 0.1</size></box></geometry><material><ambient>0.35 0.33 0.30 1</ambient><diffuse>0.35 0.33 0.30 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v58"><pose>5 -1.49 .05 0 0 0</pose><geometry><box><size>13 0.02 0.1</size></box></geometry><material><ambient>0.35 0.33 0.30 1</ambient><diffuse>0.35 0.33 0.30 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v59"><pose>11.49 0.4 .05 0 0 0</pose><geometry><box><size>0.02 3.8 0.1</size></box></geometry><material><ambient>0.35 0.33 0.30 1</ambient><diffuse>0.35 0.33 0.30 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v60"><pose>5 -1.55 .415 0 0 0</pose><geometry><box><size>13 0.12 0.03</size></box></geometry><material><ambient>0.35 0.33 0.30 1</ambient><diffuse>0.35 0.33 0.30 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v61"><pose>0.6 2.285 1.065 0 0 0</pose><geometry><box><size>1.06 0.05 2.13</size></box></geometry><material><ambient>0.30 0.22 0.16 1</ambient><diffuse>0.30 0.22 0.16 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v62"><pose>0.6 2.27 1.025 0 0 0</pose><geometry><box><size>0.92 0.05 2.05</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material></visual>
+        <visual name="v63"><pose>0.82 2.244 1.5 0 0 0</pose><geometry><box><size>0.18 0.02 0.6</size></box></geometry><material><ambient>0.6 0.75 0.82 1</ambient><diffuse>0.6 0.75 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v64"><pose>0.24 2.22 1.0 0 0 0</pose><geometry><sphere><radius>0.035</radius></sphere></geometry><material><ambient>0.75 0.75 0.75 1</ambient><diffuse>0.75 0.75 0.75 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v65"><pose>-0.15 2.29 1.75 0 0 0</pose><geometry><box><size>0.28 0.015 0.12</size></box></geometry><material><ambient>0.15 0.3 0.5 1</ambient><diffuse>0.15 0.3 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v66"><pose>4.6 2.285 1.065 0 0 0</pose><geometry><box><size>1.06 0.05 2.13</size></box></geometry><material><ambient>0.30 0.22 0.16 1</ambient><diffuse>0.30 0.22 0.16 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v67"><pose>4.6 2.27 1.025 0 0 0</pose><geometry><box><size>0.92 0.05 2.05</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material></visual>
+        <visual name="v68"><pose>4.82 2.244 1.5 0 0 0</pose><geometry><box><size>0.18 0.02 0.6</size></box></geometry><material><ambient>0.6 0.75 0.82 1</ambient><diffuse>0.6 0.75 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v69"><pose>4.24 2.22 1.0 0 0 0</pose><geometry><sphere><radius>0.035</radius></sphere></geometry><material><ambient>0.75 0.75 0.75 1</ambient><diffuse>0.75 0.75 0.75 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v70"><pose>3.85 2.29 1.75 0 0 0</pose><geometry><box><size>0.28 0.015 0.12</size></box></geometry><material><ambient>0.15 0.3 0.5 1</ambient><diffuse>0.15 0.3 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v71"><pose>9.9 2.285 1.065 0 0 0</pose><geometry><box><size>1.06 0.05 2.13</size></box></geometry><material><ambient>0.30 0.22 0.16 1</ambient><diffuse>0.30 0.22 0.16 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v72"><pose>9.9 2.27 1.025 0 0 0</pose><geometry><box><size>0.92 0.05 2.05</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material></visual>
+        <visual name="v73"><pose>10.12 2.244 1.5 0 0 0</pose><geometry><box><size>0.18 0.02 0.6</size></box></geometry><material><ambient>0.6 0.75 0.82 1</ambient><diffuse>0.6 0.75 0.82 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v74"><pose>9.54 2.22 1.0 0 0 0</pose><geometry><sphere><radius>0.035</radius></sphere></geometry><material><ambient>0.75 0.75 0.75 1</ambient><diffuse>0.75 0.75 0.75 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v75"><pose>9.15 2.29 1.75 0 0 0</pose><geometry><box><size>0.28 0.015 0.12</size></box></geometry><material><ambient>0.15 0.3 0.5 1</ambient><diffuse>0.15 0.3 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v76"><pose>7.2 2.285 1.5 0 0 0</pose><geometry><box><size>1.5 0.03 0.9</size></box></geometry><material><ambient>0.30 0.22 0.16 1</ambient><diffuse>0.30 0.22 0.16 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v77"><pose>7.2 2.275 1.5 0 0 0</pose><geometry><box><size>1.4 0.03 0.8</size></box></geometry><material><ambient>0.62 0.45 0.28 1</ambient><diffuse>0.62 0.45 0.28 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v78"><pose>6.7 2.255 1.42 0 -0.05 0</pose><geometry><box><size>0.21 0.01 0.297</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v79"><pose>7 2.255 1.62 0 0 0</pose><geometry><box><size>0.21 0.01 0.297</size></box></geometry><material><ambient>0.95 0.85 0.4 1</ambient><diffuse>0.95 0.85 0.4 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v80"><pose>7.3 2.255 1.42 0 0.05 0</pose><geometry><box><size>0.21 0.01 0.297</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v81"><pose>7.6 2.255 1.62 0 0.1 0</pose><geometry><box><size>0.21 0.01 0.297</size></box></geometry><material><ambient>0.55 0.75 0.9 1</ambient><diffuse>0.55 0.75 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v82"><pose>2.2 2.21 .75 0 0 0</pose><geometry><cylinder><radius>0.07</radius><length>0.42</length></cylinder></geometry><material><ambient>0.8 0.05 0.05 1</ambient><diffuse>0.8 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v83"><pose>2.2 2.21 1.0 0 0 0</pose><geometry><cylinder><radius>0.025</radius><length>0.08</length></cylinder></geometry><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v84"><pose>2.2 2.294 1.35 0 0 0</pose><geometry><box><size>0.2 0.01 0.2</size></box></geometry><material><ambient>0.8 0.05 0.05 1</ambient><diffuse>0.8 0.05 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v85"><pose>11.48 0.4 2.25 0 0 1.5708</pose><geometry><box><size>0.5 0.04 0.18</size></box></geometry><material><ambient>0.05 0.6 0.25 1</ambient><diffuse>0.05 0.6 0.25 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <!-- L 形紙箱堆 -->
+    <model name="obs_1">
+      <static>true</static>
+      <pose>1.7 0.42 0 0 0 0.15</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.42 0 0 0</pose><geometry><box><size>0.5 0.4 0.84</size></box></geometry></collision>
+        <visual name="v86"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.25932 1.00746 0.755591</scale></mesh></geometry></visual>
+        <visual name="v87"><pose>0 0 0.3 0 0 0.12</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.05783 0.846262 0.634697</scale></mesh></geometry></visual>
+        <visual name="v88"><pose>0 0 0.552 0 0 -0.15</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>0.888575 0.71086 0.533145</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- L 形紙箱堆 -->
+    <model name="obs_2">
+      <static>true</static>
+      <pose>2.1 0.72 0 0 0 0.15</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.285 0 0 0</pose><geometry><box><size>0.4 0.75 0.57</size></box></geometry></collision>
+        <visual name="v89"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.00746 1.88898 0.755591</scale></mesh></geometry></visual>
+        <visual name="v90"><pose>0 0 0.3 0 0 0.12</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>0.846262 1.58674 0.634697</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 長椅 -->
+    <model name="obs_3">
+      <static>true</static>
+      <pose>3.75 0 0 0 0 0.45</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.2275 0 0 0</pose><geometry><box><size>1.2 0.35 0.455</size></box></geometry></collision>
+        <visual name="v25"><pose>0 0 .43 0 0 0</pose><geometry><box><size>1.2 0.35 0.05</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material></visual>
+        <visual name="v26"><pose>-0.5 0 .205 0 0 0</pose><geometry><box><size>0.06 0.33 0.41</size></box></geometry><material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.2 0.2 0.22 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v27"><pose>0.5 0 .205 0 0 0</pose><geometry><box><size>0.06 0.33 0.41</size></box></geometry><material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.2 0.2 0.22 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v28"><pose>0 0 .15 0 0 0</pose><geometry><box><size>1 0.05 0.05</size></box></geometry><material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.2 0.2 0.22 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <!-- 盆栽 -->
+    <model name="obs_4">
+      <static>true</static>
+      <pose>3.1 1.75 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.6 0 0 0</pose><geometry><cylinder><radius>0.25</radius><length>1.2</length></cylinder></geometry></collision>
+        <visual name="v1"><pose>0 0 .16 0 0 0</pose><geometry><cylinder><radius>0.17</radius><length>0.32</length></cylinder></geometry><material><ambient>0.75 0.72 0.68 1</ambient><diffuse>0.75 0.72 0.68 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v2"><pose>0 0 .325 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.13 0.08 1</ambient><diffuse>0.2 0.13 0.08 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v3"><pose>0 0 .6 0 0 0</pose><geometry><cylinder><radius>0.02</radius><length>0.6</length></cylinder></geometry><material><ambient>0.35 0.22 0.12 1</ambient><diffuse>0.35 0.22 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v4"><pose>0 0 1.02 0 0 0</pose><geometry><sphere><radius>0.19</radius></sphere></geometry><material><ambient>0.13 0.38 0.12 1</ambient><diffuse>0.13 0.38 0.12 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v5"><pose>0.12 0.05 0.85 0 0 0</pose><geometry><sphere><radius>0.15</radius></sphere></geometry><material><ambient>0.16 0.45 0.14 1</ambient><diffuse>0.16 0.45 0.14 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v6"><pose>-0.11 0.07 0.88 0 0 0</pose><geometry><sphere><radius>0.15</radius></sphere></geometry><material><ambient>0.12 0.34 0.11 1</ambient><diffuse>0.12 0.34 0.11 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v7"><pose>0.02 -0.13 0.83 0 0 0</pose><geometry><sphere><radius>0.14</radius></sphere></geometry><material><ambient>0.18 0.48 0.16 1</ambient><diffuse>0.18 0.48 0.16 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v8"><pose>0.03 0.03 1.2 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>0.17 0.46 0.15 1</ambient><diffuse>0.17 0.46 0.15 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <!-- 站立的人 -->
+    <model name="obs_5">
+      <static>true</static>
+      <pose>5.3 1.15 0 0 0 0.3</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.875 0 0 0</pose><geometry><box><size>0.45 0.35 1.75</size></box></geometry></collision>
+        <visual name="v22"><pose>0 0 0.02 0 0 1.5708</pose><geometry><mesh><uri>model://person_standing/meshes/standing.dae</uri><scale>1 1 1</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 鐵櫃與紙箱 -->
+    <model name="obs_6">
+      <static>true</static>
+      <pose>5.6 -0.95 0 0 0 0.1</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.525 0 0 0</pose><geometry><box><size>0.45 0.45 1.05</size></box></geometry></collision>
+        <visual name="v9"><pose>0 0 .525 0 0 0</pose><geometry><box><size>0.45 0.45 1.05</size></box></geometry><material><ambient>0.55 0.6 0.65 1</ambient><diffuse>0.55 0.6 0.65 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v10"><pose>0 -.228 0.2 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v11"><pose>0 -.24 0.28 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v12"><pose>0 .228 0.2 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v13"><pose>0 .24 0.28 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v14"><pose>0 -.228 0.53 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v15"><pose>0 -.24 0.61 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v16"><pose>0 .228 0.53 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v17"><pose>0 .24 0.61 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v18"><pose>0 -.228 0.86 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v19"><pose>0 -.24 0.94 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v20"><pose>0 .228 0.86 0 0 0</pose><geometry><box><size>0.41 0.01 0.3</size></box></geometry><material><ambient>0.66 0.71 0.76 1</ambient><diffuse>0.66 0.71 0.76 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+        <visual name="v21"><pose>0 .24 0.94 0 0 0</pose><geometry><box><size>0.12 0.02 0.02</size></box></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+    <!-- 鐵櫃與紙箱 -->
+    <model name="obs_7">
+      <static>true</static>
+      <pose>6.05 -1.05 0 0 0 -0.3</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.4 0.32 0.3</size></box></geometry></collision>
+        <visual name="v91"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.00746 0.805964 0.755591</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 散落的紙箱 -->
+    <model name="obs_8">
+      <static>true</static>
+      <pose>6.85 0.5 0 0 0 0.6</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.285 0 0 0</pose><geometry><box><size>0.5 0.4 0.57</size></box></geometry></collision>
+        <visual name="v92"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.25932 1.00746 0.755591</scale></mesh></geometry></visual>
+        <visual name="v93"><pose>0 0 0.3 0 0 0.12</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.05783 0.846262 0.634697</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 散落的紙箱 -->
+    <model name="obs_9">
+      <static>true</static>
+      <pose>7.32 0.3 0 0 0 -0.35</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.44 0.35 0.3</size></box></geometry></collision>
+        <visual name="v94"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>1.1082 0.881523 0.755591</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 散落的紙箱 -->
+    <model name="obs_10">
+      <static>true</static>
+      <pose>7.3 0.74 0 0 0 1.2</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.15 0 0 0</pose><geometry><box><size>0.36 0.29 0.3</size></box></geometry></collision>
+        <visual name="v95"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://cardboard_box/meshes/cardboard_box.dae</uri><scale>0.90671 0.730405 0.755591</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 垃圾桶 -->
+    <model name="obs_11">
+      <static>true</static>
+      <pose>8.6 1.45 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.375 0 0 0</pose><geometry><cylinder><radius>0.28</radius><length>0.75</length></cylinder></geometry></collision>
+        <visual name="v23"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://first_2015_trash_can/meshes/trash_can.dae</uri><scale>1 1 1</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 三角錐 -->
+    <model name="obs_12">
+      <static>true</static>
+      <pose>8.15 -0.6 0 0 0 0.2</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.35 0 0 0</pose><geometry><box><size>0.44 0.44 0.7</size></box></geometry></collision>
+        <visual name="v24"><pose>0 0 0 0 0 0</pose><geometry><mesh><uri>model://construction_cone/meshes/construction_cone.dae</uri><scale>7.8 7.8 7.8</scale></mesh></geometry></visual>
+      </link>
+    </model>
+    <!-- 終點標記（無碰撞） -->
+    <model name="goal_marker">
+      <static>true</static>
+      <pose>10 1 0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="v96"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>0.01</length></cylinder></geometry><material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

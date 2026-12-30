@@ -1,0 +1,106 @@
+# 基本控制參數
+Ts: 0.1               # 取樣時間 [s]
+horizon_N: 20         # 預測步數 N（建議比較: 10, 20, 30）
+mode: "cbf"           # "dist" = 方法 A（距離限制）, "cbf" = 方法 B（離散 CBF）
+gamma: 0.1            # 離散 CBF 參數 (0 < gamma <= 1)，越小越保守；建議比較: 0.05, 0.1, 0.2, 0.5, 1.0
+
+# 機器人運動學與輸入限制（對應 TurtleBot3 Burger）
+v_min: -0.22          # 若想禁止倒車可改為 0.0；保留負值以符合 |v| <= vmax
+v_max: 0.22           # 最大線速度 [m/s]
+omega_max: 2.84       # 最大角速度 [rad/s]
+
+# 安全距離設定：d_safe = robot_radius + r_obs + safety_margin
+robot_radius: 0.11    # TurtleBot3 Burger 外廓半徑約 0.11 m
+safety_margin: 0.09   # 額外安全裕度 [m]（吸收 Gazebo 物理誤差）
+
+# 目標與模擬結束條件
+goal_tol: 0.08        # 到達目標容忍半徑 [m]
+max_sim_time: 90.0    # 最大模擬秒數 [s]（避免參數過於保守時無限等待）
+
+# ROS 話題與座標系設定
+frame_id: "odom"
+state_source: "gazebo"              # "gazebo" = /gazebo/model_states（真值）; "odom" = /odom
+robot_model_name: "turtlebot3_burger"
+world_name: "single_obs"            # 需對應下方 scenarios 名稱
+
+# 目標函式權重
+weights:
+  pos: 10.0           # 位置追蹤誤差權重
+  theta: 0.1          # 航向誤差權重（維持偏小以免阻礙避障轉向）
+  pos_term: 50.0      # 終端位置誤差權重
+  theta_term: 1.0     # 終端航向誤差權重
+  v: 1.0              # 線速度懲罰
+  omega: 0.5          # 角速度懲罰
+  dv: 2.0             # 線速度變化率懲罰（抑制抖動）
+  domega: 1.0         # 角速度變化率懲罰（抑制轉向晃動）
+  slack_quad: 100000.0  # 鬆弛變數二次懲罰（避免物理偏差造成求解失敗卡死）
+  slack_lin: 10000.0    # 鬆弛變數線性懲罰
+
+# 場景設定（障礙物格式: [x, y, radius]，需與 worlds/*.world 完全一致）
+scenarios:
+  single_obs:
+    start: [0.0, 0.0, 0.0]
+    goal: [3.2, 0.0, 0.0]
+    obstacles:
+      - [1.5, 0.08, 0.25]
+
+  multi_obs:
+    start: [0.0, 0.0, 0.0]
+    goal: [3.6, 0.0, 0.0]
+    obstacles:
+      - [1.0, 0.12, 0.20]
+      - [2.05, -0.30, 0.22]
+      - [2.85, 0.35, 0.20]
+
+  # 大場景（compare.launch：CBF 與無 CBF 同場比較）
+  large_obs: &large_obs
+    start: [0.0, 0.0, 0.0]
+    goal: [10.0, 1.0, 0.0]
+    obstacles:
+      - [1.80, 0.35, 0.35]
+      - [3.60, 0.05, 0.40]
+      - [5.30, 0.95, 0.40]
+      - [7.00, 0.40, 0.35]
+      - [8.50, 1.15, 0.30]
+      - [3.00, 1.60, 0.30]
+      - [5.60, -0.80, 0.35]
+      - [8.00, -0.70, 0.30]
+
+  # 走廊外觀版：障礙物位置、半徑與起終點直接沿用 large_obs（worlds/corridor.world）
+  corridor: *large_obs
+
+  # 不規則障礙物走廊：以真實形狀描述，MPC 用的圓由 obstacle_shapes.py 自動產生
+  # box: [x, y, yaw, 長, 寬]；circle: [x, y, r]；look / stack 只影響 Gazebo 外觀
+  # 修改後執行 scripts/make_corridor_world.py 重新產生 worlds/corridor_irregular.world
+  corridor_irregular:
+    start: [0.0, 0.0, 0.0]
+    goal: [10.0, 1.0, 0.0]
+    objects:
+      - name: L 形紙箱堆
+        parts:
+          - {box: [1.70, 0.42, 0.15, 0.50, 0.40], look: carton, stack: 2}
+          - {box: [2.10, 0.72, 0.15, 0.40, 0.75], look: carton, stack: 1}
+      - name: 長椅
+        parts:
+          - {box: [3.75, 0.00, 0.45, 1.20, 0.35], look: bench}
+      - name: 盆栽
+        parts:
+          - {circle: [3.10, 1.75, 0.25], look: plant}
+      - name: 站立的人
+        parts:
+          - {box: [5.30, 1.15, 0.30, 0.45, 0.35], look: person}
+      - name: 鐵櫃與紙箱
+        parts:
+          - {box: [5.60, -0.95, 0.10, 0.45, 0.45], look: cabinet}
+          - {box: [6.05, -1.05, -0.30, 0.40, 0.32], look: carton}
+      - name: 散落的紙箱
+        parts:
+          - {box: [6.85, 0.50, 0.60, 0.50, 0.40], look: carton, stack: 1}
+          - {box: [7.32, 0.30, -0.35, 0.44, 0.35], look: carton}
+          - {box: [7.30, 0.74, 1.20, 0.36, 0.29], look: carton}
+      - name: 垃圾桶
+        parts:
+          - {circle: [8.60, 1.45, 0.28], look: trash}
+      - name: 三角錐
+        parts:
+          - {box: [8.15, -0.60, 0.20, 0.44, 0.44], look: cone}

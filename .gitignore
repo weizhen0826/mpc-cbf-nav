@@ -1,0 +1,16 @@
+# catkin 編譯產物（執行 catkin_make 會重新產生）
+/build/
+/devel/
+/src/CMakeLists.txt
+.catkin_workspace
+
+# Python 暫存
+__pycache__/
+*.pyc
+
+# Word / LibreOffice 暫存
+~$*
+.~lock.*
+
+# 書面報告、繪圖程式與影片只留在本機
+/report/

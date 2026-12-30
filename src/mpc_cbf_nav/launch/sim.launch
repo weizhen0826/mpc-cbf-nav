@@ -1,0 +1,49 @@
+<launch>
+  <arg name="model" default="$(optenv TURTLEBOT3_MODEL burger)" />
+  <arg name="world" default="single_obs" />
+  <arg name="mode" default="cbf" />
+  <arg name="gamma" default="0.1" />
+  <arg name="horizon_N" default="20" />
+  <arg name="state_source" default="gazebo" />
+  <arg name="gui" default="true" />
+  <arg name="rviz" default="true" />
+  <arg name="run_tag" default="" />
+
+  <!-- 啟動 Gazebo 與指定世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find mpc_cbf_nav)/worlds/$(arg world).world" />
+    <arg name="paused" value="false" />
+    <arg name="use_sim_time" value="true" />
+    <arg name="gui" value="$(arg gui)" />
+    <arg name="headless" value="false" />
+    <arg name="debug" value="false" />
+  </include>
+
+  <!-- 載入 TurtleBot3 模型與 TF 發布 -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro" />
+
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" output="screen">
+    <param name="publish_frequency" type="double" value="50.0" />
+  </node>
+
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf"
+        args="-urdf -model turtlebot3_$(arg model) -x 0.0 -y 0.0 -z 0.0 -Y 0.0 -param robot_description" />
+
+  <!-- MPC + CBF 控制節點（後方 param 會覆蓋 params.yaml 預設值） -->
+  <node pkg="mpc_cbf_nav" type="mpc_cbf_node.py" name="mpc_cbf_node" output="screen">
+    <rosparam file="$(find mpc_cbf_nav)/config/params.yaml" command="load" />
+    <param name="world_name" value="$(arg world)" />
+    <param name="mode" value="$(arg mode)" />
+    <param name="gamma" value="$(arg gamma)" />
+    <param name="horizon_N" value="$(arg horizon_N)" />
+    <param name="state_source" value="$(arg state_source)" />
+    <param name="robot_model_name" value="turtlebot3_$(arg model)" />
+    <param name="run_tag" value="$(arg run_tag)" />
+    <param name="output_dir" value="$(find mpc_cbf_nav)/results" />
+  </node>
+
+  <!-- 啟動 RViz -->
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find mpc_cbf_nav)/rviz/mpc_view.rviz" />
+</launch>

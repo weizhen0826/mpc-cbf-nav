@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- TurtleBot3 Burger + 頂部識別色盤；bitmask 不同的機器人彼此不碰撞 -->
+<robot name="burger_compare" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="color" default="Blue"/>
+  <xacro:arg name="bitmask" default="1"/>
+  <xacro:include filename="$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf.xacro"/>
+  <!-- RViz 用 URDF 材質、Gazebo 用下方 <gazebo> 材質，兩邊顏色需一致 -->
+  <xacro:property name="color_name" value="$(arg color)"/>
+  <xacro:property name="disc_rgba" value="${dict(Blue='0 0 1 1', Orange='1 0.5088 0.0468 1')}"/>
+  <link name="color_disc"><visual><geometry><cylinder radius="0.08" length="0.02"/></geometry>
+    <material name="disc_$(arg color)"><color rgba="${disc_rgba[color_name]}"/></material></visual></link>
+  <joint name="color_disc_joint" type="fixed"><parent link="base_link"/><child link="color_disc"/><origin xyz="0 0 0.21"/></joint>
+  <gazebo reference="color_disc"><material>Gazebo/$(arg color)</material></gazebo>
+  <xacro:macro name="mask" params="link">
+    <gazebo reference="${link}"><collision><surface><contact><collide_bitmask>$(arg bitmask)</collide_bitmask></contact></surface></collision></gazebo>
+  </xacro:macro>
+  <xacro:mask link="base_link"/><xacro:mask link="wheel_left_link"/><xacro:mask link="wheel_right_link"/><xacro:mask link="caster_back_link"/><xacro:mask link="base_scan"/>
+</robot>

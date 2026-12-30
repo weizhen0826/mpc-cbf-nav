@@ -1,0 +1,89 @@
+<launch>
+  <!-- 同一場景同時比較：藍色 = MPC + CBF，橘色 = MPC 距離限制（無 CBF）。
+       兩台從同一點出發，以 collide_bitmask 互不碰撞，但都會撞到障礙物。 -->
+  <!-- corridor_irregular = 不規則障礙物走廊；corridor = 圓形障礙物走廊；large_obs = 純圓柱 -->
+  <arg name="world" default="corridor_irregular" />
+  <arg name="approx" default="multi" />    <!-- 不規則障礙物的近似：multi = 多個小圓，single = 單一外接圓 -->
+  <arg name="gamma" default="0.05" />
+  <arg name="horizon_N" default="20" />
+  <arg name="start_time" default="8.0" />  <!-- 起跑的模擬時間 [s]，留時間給視窗開啟 -->
+  <arg name="noise" default="0.0" />       <!-- 定位雜訊標準差 [m]；航向雜訊 [rad] 取相同數值 -->
+  <arg name="noise_seed" default="0" />
+  <arg name="gui" default="true" />
+  <arg name="rviz" default="true" />
+  <arg name="run_tag" default="" />
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find mpc_cbf_nav)/worlds/$(arg world).world" />
+    <arg name="gui" value="$(arg gui)" />
+  </include>
+
+  <group ns="cbf">
+    <param name="tf_prefix" value="cbf" />
+    <param name="robot_description"
+           command="$(find xacro)/xacro $(find mpc_cbf_nav)/urdf/burger_compare.urdf.xacro color:=Blue bitmask:=1" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="odom_tf" args="0 0 0 0 0 0 odom cbf/odom" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf"
+          args="-urdf -model burger_cbf -robot_namespace /cbf -x 0 -y 0 -z 0 -Y 0 -param robot_description" />
+    <node pkg="mpc_cbf_nav" type="mpc_cbf_node.py" name="mpc_node" output="screen">
+      <rosparam file="$(find mpc_cbf_nav)/config/params.yaml" command="load" />
+      <param name="world_name" value="$(arg world)" />
+      <param name="approx" value="$(arg approx)" />
+      <param name="mode" value="cbf" />
+      <param name="gamma" value="$(arg gamma)" />
+      <param name="horizon_N" value="$(arg horizon_N)" />
+      <param name="state_source" value="gazebo" />
+      <param name="robot_model_name" value="burger_cbf" />
+      <param name="wait_for_models" value="burger_cbf burger_dist" />
+      <param name="start_time" value="$(arg start_time)" />
+      <param name="pos_noise_std" value="$(arg noise)" />
+      <param name="theta_noise_std" value="$(arg noise)" />
+      <param name="noise_seed" value="$(arg noise_seed)" />
+      <param name="max_sim_time" value="120.0" />
+      <param name="run_tag" value="$(arg run_tag)" />
+      <param name="output_dir" value="$(find mpc_cbf_nav)/results" />
+      <remap from="/cmd_vel" to="cmd_vel" />
+      <remap from="/mpc_predicted_path" to="mpc_predicted_path" />
+      <remap from="/actual_path" to="actual_path" />
+      <remap from="/reference_path" to="reference_path" />
+      <remap from="/obstacle_markers" to="obstacle_markers" />
+    </node>
+  </group>
+
+  <group ns="dist">
+    <param name="tf_prefix" value="dist" />
+    <param name="robot_description"
+           command="$(find xacro)/xacro $(find mpc_cbf_nav)/urdf/burger_compare.urdf.xacro color:=Orange bitmask:=2" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher" />
+    <node pkg="tf2_ros" type="static_transform_publisher" name="odom_tf" args="0 0 0 0 0 0 odom dist/odom" />
+    <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf"
+          args="-urdf -model burger_dist -robot_namespace /dist -x 0 -y 0 -z 0 -Y 0 -param robot_description" />
+    <node pkg="mpc_cbf_nav" type="mpc_cbf_node.py" name="mpc_node" output="screen">
+      <rosparam file="$(find mpc_cbf_nav)/config/params.yaml" command="load" />
+      <param name="world_name" value="$(arg world)" />
+      <param name="approx" value="$(arg approx)" />
+      <param name="mode" value="dist" />
+      <param name="gamma" value="$(arg gamma)" />
+      <param name="horizon_N" value="$(arg horizon_N)" />
+      <param name="state_source" value="gazebo" />
+      <param name="robot_model_name" value="burger_dist" />
+      <param name="wait_for_models" value="burger_cbf burger_dist" />
+      <param name="start_time" value="$(arg start_time)" />
+      <param name="pos_noise_std" value="$(arg noise)" />
+      <param name="theta_noise_std" value="$(arg noise)" />
+      <param name="noise_seed" value="$(arg noise_seed)" />
+      <param name="max_sim_time" value="120.0" />
+      <param name="run_tag" value="$(arg run_tag)" />
+      <param name="output_dir" value="$(find mpc_cbf_nav)/results" />
+      <remap from="/cmd_vel" to="cmd_vel" />
+      <remap from="/mpc_predicted_path" to="mpc_predicted_path" />
+      <remap from="/actual_path" to="actual_path" />
+      <remap from="/reference_path" to="reference_path" />
+      <remap from="/obstacle_markers" to="obstacle_markers" />
+    </node>
+  </group>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find mpc_cbf_nav)/rviz/compare_view.rviz" />
+</launch>
