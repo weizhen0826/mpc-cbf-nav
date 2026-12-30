@@ -2,8 +2,6 @@
 
 在相同的模型預測控制（MPC）架構下，比較**有、無離散控制障礙函數（CBF）** 對 TurtleBot3 Burger 避障的影響。
 
-- 影片（無雜訊）：https://youtu.be/WOGbrOeoWaw
-- 影片（定位雜訊 2 cm）：https://youtu.be/NIM2mi9jkko
 
 ![Gazebo 走廊場景](docs/gazebo_scene.png)
 
